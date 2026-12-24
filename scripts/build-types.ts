@@ -345,6 +345,11 @@ function generateEnum(type: string, identifiers: EnumIdentifier[]): string {
 
 function generateObsEventTypes(events: OBSEvent[]): string {
 	return events.map(ev => {
+		if (ev.eventType === 'CustomEvent') {
+			// obs-websocket broadcasts requestData.eventData directly as eventData (not nested under eventData.eventData)
+			return `${ev.eventType}: JsonObject;`;
+		}
+
 		if (ev.dataFields.length === 0) {
 			return `${ev.eventType}: undefined;`;
 		}

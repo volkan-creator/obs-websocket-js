@@ -44,3 +44,25 @@ test('disconencted throws', async t => {
 	t.true(event.studioModeEnabled);
 });
 
+test('CustomEvent delivers eventData directly as JsonObject', async t => {
+	const {client, server} = t.context;
+	const eventFiredPromise = new Promise<OBSEventTypes['CustomEvent']>(resolve => {
+		client.on('CustomEvent', resolve);
+	});
+	server.send({
+		op: WebSocketOpCode.Event,
+		d: {
+			eventType: 'CustomEvent',
+			eventIntent: 1,
+			eventData: {
+				foo: 'bar',
+				count: 1,
+			},
+		},
+	});
+
+	const event = await eventFiredPromise;
+	t.is(event.foo, 'bar');
+	t.deepEqual(event, {foo: 'bar', count: 1});
+});
+

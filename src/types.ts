@@ -1081,12 +1081,7 @@ export interface OBSEventTypes {
 		 */
 		eventData: JsonObject;
 	};
-	CustomEvent: {
-		/**
-		 * Custom event data
-		 */
-		eventData: JsonObject;
-	};
+	CustomEvent: JsonObject;
 }
 
 // Requests and Responses
